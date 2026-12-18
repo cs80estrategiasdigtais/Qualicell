@@ -197,6 +197,9 @@ src="https://www.facebook.com/tr?id=1678021039315088&ev=PageView&noscript=1"/></
 .gc .price s{color:#9a9a9a}
 .gc .price b{color:var(--k)}
 .gc .btn{margin-top:auto}
+.srv-cta{border:0;padding:0;gap:14px;max-width:640px}
+.srv-cta .btn{font-size:20px;padding:18px}
+.srv-cta small{color:#bdbdbd;font-size:13px}
 .srv-ban{margin:0 0 20px;border-color:var(--y)}
 .gift .obs{margin:18px 0 0;color:var(--y);font-weight:700}
 .gift[hidden]{display:none}
@@ -290,7 +293,7 @@ const SV='Serviço a partir de R$ 260 (brinde: película 3D + capinha silicone t
 const br=[
  ['','Qualquer serviço','Troca de tela, bateria, conector de carga, placa ou outro conserto. Manda o modelo do aparelho e o que aconteceu que a gente passa o valor.','Película 3D + capinha grátis*','','','Serviço · '+SV,'tela vidro trincada quebrada frontal display touch bateria carga conector carregar placa molhou nao liga reparo software']
 ];
-document.getElementById('brindes').innerHTML=br.map(([img,n,d,tag,de,por,ref,kw])=>`<article class="gc" data-k="${esc(norm('servicos servico conserto '+n+' '+d+' '+kw))}"><span class="tag">${esc(tag)}</span>${img?`<img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`:''}<h3>${esc(n)}</h3><p>${esc(d)}</p>${por?`<div class="price"><s>R$ ${de}</s><b>R$ ${por}</b><span class="parc">${p12(por)}</span></div>`:'<p style="margin:0;font-size:13px;color:#bdbdbd">*Em serviços a partir de R$ 260. Valor conforme o modelo.</p>'}<a class="btn" href="${wa(n,ref)}">Quero esse</a></article>`).join('');
+document.getElementById('brindes').innerHTML=br.map(([img,n,d,tag,de,por,ref,kw])=>`<article class="gc srv-cta" data-k="${esc(norm('servicos servico conserto consertar '+n+' '+d+' '+kw))}"><h3 hidden>${esc(n)}</h3><p>Troca de tela, bateria, conector de carga, placa e outros consertos. Manda o modelo do aparelho e o que aconteceu que a gente passa o valor.</p><a class="btn" href="${wa(n,ref)}">Quero consertar meu celular</a><small>*Película 3D + capinha grátis em serviços a partir de R$ 260, até 24/12. Valor conforme o modelo do aparelho.</small></article>`).join('');
 filtra();
 }
 </script>
