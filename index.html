@@ -224,7 +224,7 @@ footer a{font-weight:700;color:var(--k)}
   <a class="btn wa" href="https://wa.me/552127730678?text=Vim%20pelo%20cat%C3%A1logo%20do%20an%C3%BAncio%20e%20quero%20saber%20mais.">Falar no WhatsApp · (21) 2773-0678</a>
   <a class="btn mapa-btn" href="https://maps.app.goo.gl/zqK8CWm5Ac2YAXyp6"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" style="flex:none"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#f6db0e"/></svg>Como chegar na loja</a>
   <p style="margin:0;display:flex;align-items:center;gap:6px"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" style="flex:none"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#fdfdfd"/></svg>Qualicell · Jardim Primavera, Duque de Caxias</p>
-  <p style="margin:0">Parcelamento em até 12x sem juros no cartão de crédito. Ofertas válidas até 24/12/2026 ou enquanto durar o estoque. O Kit Completo de celular novo vale de 26 a 31/12.</p>
+  <p style="margin:0">Parcelamento em até 12x sem juros no cartão de crédito. Ofertas válidas até 24/12/2026 ou enquanto durar o estoque.</p>
 </div></footer>
 
 <script>
@@ -291,8 +291,7 @@ const br=[
  ['','Troca de tela','Tela trincada, mancha ou touch falhando. Peça de qualidade e garantia por escrito.','Película 3D + capinha grátis*','','','Troca de tela · '+SV,'tela vidro trincada quebrada frontal display touch'],
  ['','Troca de bateria','Celular descarregando rápido ou desligando sozinho. Bateria nova com garantia.','Película 3D + capinha grátis*','','','Troca de bateria · '+SV,'bateria carga descarregando'],
  ['','Conector de carga','Celular não carrega ou só carrega em uma posição. Diagnóstico na hora.','Película 3D + capinha grátis*','','','Conector de carga · '+SV,'conector carga carregar nao carrega'],
- ['','Placa e outros consertos','Não liga, molhou, caiu ou travou. A gente avalia e passa o orçamento pelo modelo.','Película 3D + capinha grátis*','','','Conserto geral · '+SV,'placa molhou nao liga conserto reparo software'],
- ['carregador30','Kit Completo','Película 3D + capinha + carregador turbo 30W. Para quem ganhou celular novo. De 26 a 31/12.','Celular novo','95','79','6488 Película 3D + 6483 Capinha Space + 6510 Carregador C x C 30W','kit pelicula capinha carregador celular novo']
+ ['','Placa e outros consertos','Não liga, molhou, caiu ou travou. A gente avalia e passa o orçamento pelo modelo.','Película 3D + capinha grátis*','','','Conserto geral · '+SV,'placa molhou nao liga conserto reparo software']
 ];
 document.getElementById('brindes').innerHTML=br.map(([img,n,d,tag,de,por,ref,kw])=>`<article class="gc" data-k="${esc(norm('servicos servico conserto '+n+' '+d+' '+kw))}"><span class="tag">${esc(tag)}</span>${img?`<img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`:''}<h3>${esc(n)}</h3><p>${esc(d)}</p>${por?`<div class="price"><s>R$ ${de}</s><b>R$ ${por}</b><span class="parc">${p12(por)}</span></div>`:'<p style="margin:0;font-size:13px;color:#bdbdbd">*Em serviços a partir de R$ 260. Valor conforme o modelo.</p>'}<a class="btn" href="${wa(n,ref)}">Quero esse</a></article>`).join('');
 filtra();
