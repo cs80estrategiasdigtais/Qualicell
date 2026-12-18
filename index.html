@@ -197,21 +197,23 @@ src="https://www.facebook.com/tr?id=1678021039315088&ev=PageView&noscript=1"/></
 .gc .price s{color:#9a9a9a}
 .gc .price b{color:var(--k)}
 .gc .btn{margin-top:auto}
+.srv-ban{margin:0 0 20px;border-color:var(--y)}
+.gift .obs{margin:18px 0 0;color:var(--y);font-weight:700}
+.gift[hidden]{display:none}
+.gc[hidden]{display:none}
+.gc .ph{border-radius:14px;background:#2a2a2a;color:var(--y);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:900;padding:18px;font-size:15px}
 </style>
-<section class="gift"><div class="wrap">
-  <h2>Promoção também nos serviços</h2>
-  <p>Conserto a partir de R$ 260 ganha película 3D e capinha de silicone transparente, colocadas na hora aqui no balcão. Nos produtos marcados com "+ película ou capinha de presente", o brinde também vale.</p>
-  <p style="color:var(--y);font-weight:700">Obs.: a capinha de brinde é de silicone transparente.</p>
-  <div class="gg" id="brindes"></div>
-</div></section>
-
-<section class="ban fim"><div class="wrap">
-  <div class="lights mini" aria-hidden="true"></div>
-  <a class="ban-a" href="https://wa.me/552127730678?text=Vim%20pelo%20cat%C3%A1logo%20do%20an%C3%BAncio%20e%20quero%20saber%20mais.%0A%0AServi%C3%A7o%20a%20partir%20de%20R%24%20260%20(brinde%3A%20pel%C3%ADcula%203D%20%2B%20capinha%20silicone%20transparente)">
+<section class="gift" id="servicos" data-cat="Serviços"><div class="wrap">
+  <h2>Serviços</h2>
+  <p>Película 3D + capinha grátis em qualquer serviço a partir de R$ 260, até 24/12. A película é colocada na hora, aqui no balcão. Valor do conserto conforme o modelo do aparelho.</p>
+  <a class="ban-a srv-ban" href="https://wa.me/552127730678?text=Vim%20pelo%20cat%C3%A1logo%20do%20an%C3%BAncio%20e%20quero%20saber%20mais.%0A%0AServi%C3%A7o%20a%20partir%20de%20R%24%20260%20(brinde%3A%20pel%C3%ADcula%203D%20%2B%20capinha%20silicone%20transparente)">
     <span class="ban-tag">Promoção de Natal</span>
     <picture><source media="(max-width:640px)" srcset="img/banner_servico_m.jpg"><img src="img/banner_servico.jpg" alt="Seu celular novo de novo! Película 3D e capinha grátis em serviços a partir de R$ 260, até 24/12. Valor conforme o modelo do aparelho." loading="lazy"></picture>
   </a>
+  <div class="gg" id="brindes"></div>
+  <p class="obs">Obs.: a capinha de brinde é de silicone transparente. Nos produtos marcados com "+ película ou capinha de presente", o brinde também vale.</p>
 </div></section>
+
 <style>
 footer{padding:30px 0 40px;font-size:15px;color:var(--g)}
 footer .wrap{display:grid;gap:10px}
@@ -273,21 +275,26 @@ const secs=[
   ['camera','Mini câmera Wi-Fi','Vê a casa pelo celular.','','39,90','45678971 · Mini Câmera ANJ.GG A9']]]
 ];
 document.getElementById('lista').innerHTML=secs.map(([t,items])=>`<section class="sec" data-cat="${esc(t)}"><div class="wrap"><h2>${esc(t)}</h2><div class="grid">${items.map(([img,n,d,de,por,ref,gift])=>`<article class="card" data-k="${esc(norm(t+' '+n+' '+d+' '+(ref||'')+(gift?' brinde pelicula capinha presente':'')))}">${img?`<img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`:`<div class="ph">${esc(n)}<small>Foto em breve</small></div>`}<h3>${esc(n)}</h3><p class="d">${esc(d)}</p>${gift?'<span class="bonus">+ película ou capinha de presente</span>':''}<div class="price">${de?`<s>R$ ${de}</s>`:''}<b>R$ ${por}</b><span class="parc">${p12(por)}</span></div><a class="btn" href="${wa(gift?n+' (com película ou capinha de brinde)':n,ref)}">Quero esse</a></article>`).join('')}</div></div></section>`).join('');
-const syn={fone:'fone headphone headset ouvido som',som:'caixa som karaoke',garrafa:'garrafa copo termica',copo:'copo garrafa termica',carregador:'carregador power bank inducao bateria',crianca:'crianca criancada infantil teclado musical piano bateria abafador karaoke',game:'gamer teclado mouse headset',computador:'teclado mouse kit',moto:'moto suporte guidao'};
+const syn={fone:'fone headphone headset ouvido som',som:'caixa som karaoke',garrafa:'garrafa copo termica',copo:'copo garrafa termica',carregador:'carregador power bank inducao bateria',crianca:'crianca criancada infantil teclado musical piano bateria abafador karaoke',game:'gamer teclado mouse headset',computador:'teclado mouse kit',moto:'moto suporte guidao',tela:'tela',conserto:'conserto servico',servico:'servico conserto'};
 const Q=document.getElementById('q'),C=document.getElementById('cats'),V=document.getElementById('vazio');
 let cat='Todos';
-C.innerHTML=['Todos',...secs.map(x=>x[0])].map(c=>`<button type="button" aria-pressed="${c==='Todos'}">${esc(c)}</button>`).join('');
+C.innerHTML=['Todos',...secs.map(x=>x[0]),'Serviços'].map(c=>`<button type="button" aria-pressed="${c==='Todos'}">${esc(c)}</button>`).join('');
 const filtra=()=>{const ws=norm(Q.value).split(/\s+/).filter(Boolean);let tot=0;
- document.querySelectorAll('#lista .sec').forEach(sec=>{let n=0;const okCat=cat==='Todos'||sec.dataset.cat===cat;
-  sec.querySelectorAll('.card').forEach(c=>{const k=c.dataset.k;const ok=okCat&&ws.every(w=>k.includes(w)||(syn[w]||'').split(' ').some(x=>k.includes(x)));c.hidden=!ok;if(ok)n++});
+ document.querySelectorAll('#lista .sec, #servicos').forEach(sec=>{let n=0;const okCat=cat==='Todos'||sec.dataset.cat===cat;
+  sec.querySelectorAll('.card, .gc').forEach(c=>{const k=c.dataset.k;const ok=okCat&&ws.every(w=>k.includes(w)||(syn[w]||'').split(' ').some(x=>k.includes(x)));c.hidden=!ok;if(ok)n++});
   sec.hidden=!n;tot+=n});V.hidden=tot>0};
 Q.addEventListener('input',filtra);
 C.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.textContent;C.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));filtra()});
+const SV='Serviço a partir de R$ 260 (brinde: película 3D + capinha silicone transparente)';
 const br=[
- ['','Película 3D + capinha grátis em qualquer serviço*','Troca de tela, bateria, conector, placa ou outro conserto. Obs.: a capinha é de silicone transparente. *Em serviços a partir de R$ 260, até 24/12. Valor conforme o modelo do aparelho.','Promoção de serviço','','','Serviço a partir de R$ 260 (brinde: película 3D + capinha silicone transparente)'],
- ['carregador30','Kit Completo','Película 3D + capinha + carregador turbo 30W. De 26 a 31/12.','Celular novo','95','79','6488 Película 3D + 6483 Capinha Space + 6510 Carregador C x C 30W']
+ ['','Troca de tela','Tela trincada, mancha ou touch falhando. Peça de qualidade e garantia por escrito.','Película 3D + capinha grátis*','','','Troca de tela · '+SV,'tela vidro trincada quebrada frontal display touch'],
+ ['','Troca de bateria','Celular descarregando rápido ou desligando sozinho. Bateria nova com garantia.','Película 3D + capinha grátis*','','','Troca de bateria · '+SV,'bateria carga descarregando'],
+ ['','Conector de carga','Celular não carrega ou só carrega em uma posição. Diagnóstico na hora.','Película 3D + capinha grátis*','','','Conector de carga · '+SV,'conector carga carregar nao carrega'],
+ ['','Placa e outros consertos','Não liga, molhou, caiu ou travou. A gente avalia e passa o orçamento pelo modelo.','Película 3D + capinha grátis*','','','Conserto geral · '+SV,'placa molhou nao liga conserto reparo software'],
+ ['carregador30','Kit Completo','Película 3D + capinha + carregador turbo 30W. Para quem ganhou celular novo. De 26 a 31/12.','Celular novo','95','79','6488 Película 3D + 6483 Capinha Space + 6510 Carregador C x C 30W','kit pelicula capinha carregador celular novo']
 ];
-document.getElementById('brindes').innerHTML=br.map(([img,n,d,tag,de,por,ref])=>`<article class="gc"><span class="tag">${esc(tag)}</span>${img?`<img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`:''}<h3>${esc(n)}</h3><p>${esc(d)}</p>${por?`<div class="price"><s>R$ ${de}</s><b>R$ ${por}</b><span class="parc">${p12(por)}</span></div>`:''}<a class="btn" href="${wa(n,ref)}">Quero esse</a></article>`).join('');
+document.getElementById('brindes').innerHTML=br.map(([img,n,d,tag,de,por,ref,kw])=>`<article class="gc" data-k="${esc(norm('servicos servico conserto '+n+' '+d+' '+kw))}"><span class="tag">${esc(tag)}</span>${img?`<img src="img/${img}.jpg" alt="${esc(n)}" loading="lazy">`:''}<h3>${esc(n)}</h3><p>${esc(d)}</p>${por?`<div class="price"><s>R$ ${de}</s><b>R$ ${por}</b><span class="parc">${p12(por)}</span></div>`:'<p style="margin:0;font-size:13px;color:#bdbdbd">*Em serviços a partir de R$ 260. Valor conforme o modelo.</p>'}<a class="btn" href="${wa(n,ref)}">Quero esse</a></article>`).join('');
+filtra();
 }
 </script>
 </body>
