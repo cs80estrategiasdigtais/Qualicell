@@ -24,6 +24,54 @@ h1,h2,h3{margin:0;line-height:1.05}
 .btn:focus-visible{outline:3px solid var(--k);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel · Qualicell - Vendas -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1678021039315088');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1678021039315088&ev=PageView&noscript=1"/></noscript>
+
+<!-- Rastreamento por categoria e por anúncio -->
+<script>
+(function(){
+  var p = new URLSearchParams(location.search);
+  var origem = p.get('utm_content') || '';
+  var cat = p.get('cat');
+
+  // 1. Se o link do anúncio tiver ?cat=..., a página já abre na categoria do vídeo
+  if (cat) setTimeout(function(){
+    var s = document.querySelector('section[data-cat="'+cat+'"]');
+    if (s) s.scrollIntoView({behavior:'smooth'});
+  }, 800);
+
+  document.addEventListener('click', function(e){
+    // 2. Clique no filtro de categoria
+    var b = e.target.closest('#cats button');
+    if (b) { fbq('trackCustom','FiltroCategoria',{content_category:b.innerText.trim(), origem:origem}); return; }
+
+    // 3. Clique em "Quero esse" (ou em qualquer botão de WhatsApp)
+    var a = e.target.closest('a[href*="wa.me"]');
+    if (!a) return;
+    var sec = a.closest('section[data-cat]');
+    var card = a.closest('article');
+    var h = card && card.querySelector('h2,h3,h4,strong');
+    fbq('track','Contact',{
+      content_category: sec ? sec.dataset.cat : 'Geral',
+      content_name: h ? h.innerText.trim() : '',
+      origem: origem
+    });
+    // 4. A mensagem do WhatsApp sai com o anúncio de origem no fim
+    if (origem && a.href.indexOf('text=') > -1 && a.href.indexOf('An%C3%BAncio') === -1)
+      a.href += encodeURIComponent('\nAnúncio: ' + origem);
+  }, true);
+})();
+</script>
 </head>
 <body>
 
